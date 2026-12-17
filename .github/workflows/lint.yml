@@ -1,0 +1,21 @@
+# what is the goal of this workflow ?
+# --> check if someone have change something in python workflow, syntax, or anywhere for that we use  linter.
+# i.e, linter is a tool that is used for checking syntax or code error 
+name: linter
+
+on:
+  push:
+    paths: "*.py" 
+
+jobs:
+  code:
+    runs-on: ubuntu-latest 
+    steps:
+    # this step will clone the code into current branch.
+      - name: copying the code 
+        uses: actions/checkout@v7
+        
+    # This step will install the linting tool (ruff) 
+      - name: installing linter
+        run:  pip install ruff
+        
