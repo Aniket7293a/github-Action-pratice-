@@ -1,0 +1,23 @@
+#workflow = should have name 
+name: Hello
+
+# on tell when the workflow should run (req indentation by tab)
+on:
+  workflow_dispatch: 
+
+# job tell what the workflow should we do. hence there can be one or more jobs     
+# (req indentation) 
+jobs:
+  # 1st jobs (req indentation)
+  say-hello:
+    # Create an Ephemeral (temp) container with ubuntu latest 
+    runs-on: ubuntu-latest
+    #The ephemeral container will have a few steps to execute. Name those steps clearly and use `RUN` to execute the required commands.
+    steps:
+      - name: Say hello to everyone 
+        run: echo "hello world!"
+#jobs = should be inside workflow 
+
+#steps = should be inside jobs 
+
+#action = should be inside action 
