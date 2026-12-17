@@ -8,7 +8,7 @@ on:
     paths: "*.py" 
 
 jobs:
-  code:
+  code-linter:
     runs-on: ubuntu-latest 
     steps:
     # this step will clone the code into current branch.
@@ -18,4 +18,9 @@ jobs:
     # This step will install the linting tool (ruff) 
       - name: installing linter
         run:  pip install ruff
+
+    #This step will run the linting tool 
+      - name: Run linter
+        run: ruff check .
+
         
